@@ -1,12 +1,11 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { ENV } from "../_core/env";
-
-const genAI = new GoogleGenerativeAI(ENV.geminiApiKey);
+import { ENV } from "../\_core/env";
 
 export interface CodeGenerationRequest {
   prompt: string;
   platform: "web" | "android" | "ios";
   language?: string;
+  apiKey?: string;
 }
 
 export interface CodeGenerationResponse {
@@ -18,6 +17,7 @@ export interface CodeGenerationResponse {
 export async function generateCodeWithGemini(
   request: CodeGenerationRequest
 ): Promise<CodeGenerationResponse> {
+  const genAI = new GoogleGenerativeAI(request.apiKey || ENV.geminiApiKey);
   const model = genAI.getGenerativeModel({ model: "gemini-pro" });
 
   const systemPrompt = `You are an expert code generator specializing in creating high-quality, production-ready code for mobile and web applications. 

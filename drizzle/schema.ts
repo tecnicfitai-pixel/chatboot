@@ -25,4 +25,19 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
+/**
+ * User API Keys table for storing encrypted OpenAI and Gemini API keys
+ */
+export const userApiKeys = mysqlTable("userApiKeys", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  openaiApiKey: text("openaiApiKey"), // Encrypted
+  geminiApiKey: text("geminiApiKey"), // Encrypted
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserApiKey = typeof userApiKeys.$inferSelect;
+export type InsertUserApiKey = typeof userApiKeys.$inferInsert;
+
 // TODO: Add your tables here

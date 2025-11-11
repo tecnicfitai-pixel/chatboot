@@ -1,14 +1,11 @@
 import OpenAI from "openai";
-import { ENV } from "../_core/env";
-
-const client = new OpenAI({
-  apiKey: ENV.openaiApiKey,
-});
+import { ENV } from "../\_core/env";
 
 export interface CodeGenerationRequest {
   prompt: string;
   platform: "web" | "android" | "ios";
   language?: string;
+  apiKey?: string;
 }
 
 export interface CodeGenerationResponse {
@@ -20,6 +17,9 @@ export interface CodeGenerationResponse {
 export async function generateCodeWithOpenAI(
   request: CodeGenerationRequest
 ): Promise<CodeGenerationResponse> {
+  const client = new OpenAI({
+    apiKey: request.apiKey || ENV.openaiApiKey,
+  });
   const systemPrompt = `You are an expert code generator specializing in creating high-quality, production-ready code for mobile and web applications. 
   
 When generating code:

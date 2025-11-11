@@ -50,3 +50,16 @@
 - [ ] Integración con Apple Sign In
 - [ ] Validación y seguridad de contraseñas
 - [ ] Recuperación de contraseña
+
+## Gestión de Claves API por Usuario (Completado)
+
+- [x] Base de datos: Crear tabla UserApiKeys
+- [x] Base de datos: Agregar encriptación de claves
+- [x] Backend: Crear endpoints para guardar/recuperar claves del usuario
+- [x] Frontend: Crear página de configuración de API
+- [x] Frontend: Formulario para ingresar claves OpenAI y Gemini
+- [x] Backend: Modificar generador para usar claves del usuario
+- [x] Backend: Validar que usuario tenga claves configuradas
+- [x] Backend: Manejar errores cuando faltan claves
+- [x] Testing: Probar con claves de usuario
+- [x] Checkpoint: Guardar versión con gestión de claves por usuario

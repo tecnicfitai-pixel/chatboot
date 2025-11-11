@@ -1,10 +1,11 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { generateCodeWithOpenAI } from "./services/openaiService";
 import { generateCodeWithGemini } from "./services/geminiService";
+import { getUserApiKeys, saveUserApiKeys } from "./services/userApiKeyService";
 
 export const appRouter = router({
   system: systemRouter,
@@ -43,8 +44,35 @@ export const appRouter = router({
       }),
   }),
 
+  apiKeys: router({
+    get: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user?.id) {
+        throw new Error("User not authenticated");
+      }
+      const keys = await getUserApiKeys(ctx.user.id);
+      return keys || { openaiApiKey: null, geminiApiKey: null };
+    }),
+    save: publicProcedure
+      .input(
+        z.object({
+          openaiApiKey: z.string().nullable().optional(),
+          geminiApiKey: z.string().nullable().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user?.id) {
+          throw new Error("User not authenticated");
+        }
+        return await saveUserApiKeys(
+          ctx.user.id,
+          input.openaiApiKey || undefined,
+          input.geminiApiKey || undefined
+        );
+      }),
+  }),
+
   codeGenerator: router({
-    generate: publicProcedure
+    generate: protectedProcedure
       .input(
         z.object({
           prompt: z.string().min(10),
@@ -52,17 +80,28 @@ export const appRouter = router({
           engine: z.enum(["openai", "gemini", "ollama"]).default("openai"),
         })
       )
-      .mutation(async ({ input }) => {
+      .mutation(async ({ input, ctx }) => {
         try {
+          // Obtener las claves API del usuario
+          const userApiKeys = await getUserApiKeys(ctx.user.id);
+
           if (input.engine === "openai") {
+            if (!userApiKeys?.openaiApiKey && !process.env.OPENAI_API_KEY) {
+              throw new Error("OpenAI API key not configured. Please configure it in your API settings.");
+            }
             return await generateCodeWithOpenAI({
               prompt: input.prompt,
               platform: input.platform,
+              apiKey: userApiKeys?.openaiApiKey || undefined,
             });
           } else if (input.engine === "gemini") {
+            if (!userApiKeys?.geminiApiKey && !process.env.GEMINI_API_KEY) {
+              throw new Error("Gemini API key not configured. Please configure it in your API settings.");
+            }
             return await generateCodeWithGemini({
               prompt: input.prompt,
               platform: input.platform,
+              apiKey: userApiKeys?.geminiApiKey || undefined,
             });
           } else if (input.engine === "ollama") {
             throw new Error("Ollama engine not yet implemented");

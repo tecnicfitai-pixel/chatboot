@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { LogOut } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
+import { Link } from "wouter";
 
 export default function AuthButtons() {
   const { user, logout } = useAuth();
@@ -12,6 +13,16 @@ export default function AuthButtons() {
         <span className="text-sm text-slate-600">
           {user.name || user.email}
         </span>
+        <Link href="/configuracion-api">
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-2"
+          >
+            <Settings className="w-4 h-4" />
+            APIs
+          </Button>
+        </Link>
         <Button
           onClick={() => logout()}
           variant="outline"
