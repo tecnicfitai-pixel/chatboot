@@ -36,3 +36,17 @@
 - [ ] Documentación: Actualizar guía con instrucciones de configuración
 - [ ] Testing: Probar con cada motor (Ollama, OpenAI, Gemini)
 - [x] Checkpoint: Guardar versión con integración completa
+
+## Sistema de Autenticación (Completado)
+
+- [x] Backend: Crear endpoint de registro de usuario
+- [x] Frontend: Crear página de registro con formulario
+- [x] Frontend: Crear componente de botones de autenticación
+- [x] Frontend: Integrar botones en navegación
+- [x] Frontend: Agregar ruta /registro
+- [x] Backend: Endpoint de logout
+- [x] Frontend: Mostrar usuario autenticado en navegación
+- [ ] Integración con Google OAuth
+- [ ] Integración con Apple Sign In
+- [ ] Validación y seguridad de contraseñas
+- [ ] Recuperación de contraseña

@@ -17,6 +17,30 @@ export const appRouter = router({
         success: true,
       } as const;
     }),
+    register: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(2),
+          email: z.string().email(),
+          password: z.string().min(8),
+        })
+      )
+      .mutation(async ({ input }) => {
+        // Placeholder para registro de usuario
+        // En producción, esto debería:
+        // 1. Validar que el email no exista
+        // 2. Hashear la contraseña
+        // 3. Guardar en base de datos
+        // 4. Crear sesión
+        return {
+          success: true,
+          user: {
+            id: "user_" + Math.random().toString(36).substr(2, 9),
+            name: input.name,
+            email: input.email,
+          },
+        };
+      }),
   }),
 
   codeGenerator: router({

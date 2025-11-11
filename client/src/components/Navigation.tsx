@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Code2 } from "lucide-react";
+import AuthButtons from "./AuthButtons";
 
 export default function Navigation() {
   return (
@@ -11,25 +12,28 @@ export default function Navigation() {
           <span>Code Generator</span>
         </Link>
         
-        <div className="hidden md:flex items-center gap-1">
-          <Link href="/">
-            <Button variant="ghost" className="text-sm">Inicio</Button>
-          </Link>
-          <Link href="/requisitos">
-            <Button variant="ghost" className="text-sm">Requisitos</Button>
-          </Link>
-          <Link href="/arquitectura">
-            <Button variant="ghost" className="text-sm">Arquitectura</Button>
-          </Link>
-          <Link href="/implementacion">
-            <Button variant="ghost" className="text-sm">Implementación</Button>
-          </Link>
-          <Link href="/faq">
-            <Button variant="ghost" className="text-sm">FAQ</Button>
-          </Link>
-          <Link href="/generador">
-            <Button className="text-sm bg-blue-600 hover:bg-blue-700">Generador</Button>
-          </Link>
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-1">
+            <Link href="/">
+              <Button variant="ghost" className="text-sm">Inicio</Button>
+            </Link>
+            <Link href="/requisitos">
+              <Button variant="ghost" className="text-sm">Requisitos</Button>
+            </Link>
+            <Link href="/arquitectura">
+              <Button variant="ghost" className="text-sm">Arquitectura</Button>
+            </Link>
+            <Link href="/implementacion">
+              <Button variant="ghost" className="text-sm">Implementación</Button>
+            </Link>
+            <Link href="/faq">
+              <Button variant="ghost" className="text-sm">FAQ</Button>
+            </Link>
+            <Link href="/generador">
+              <Button className="text-sm bg-blue-600 hover:bg-blue-700">Generador</Button>
+            </Link>
+          </div>
+          <AuthButtons />
         </div>
 
         <div className="md:hidden">

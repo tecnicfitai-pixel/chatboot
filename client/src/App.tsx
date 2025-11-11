@@ -10,6 +10,7 @@ import Architecture from "./pages/Architecture";
 import Implementation from "./pages/Implementation";
 import FAQ from "./pages/FAQ";
 import CodeGenerator from "./pages/CodeGenerator";
+import Register from "./pages/Register";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/implementacion" component={Implementation} />
       <Route path="/faq" component={FAQ} />
       <Route path="/generador" component={CodeGenerator} />
+      <Route path="/registro" component={Register} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
