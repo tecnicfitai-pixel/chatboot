@@ -22,3 +22,17 @@
 - [x] Página de implementación con guía paso a paso (Implementation.tsx)
 - [x] Página de FAQ con preguntas frecuentes expandibles (FAQ.tsx)
 - [x] Actualización de rutas en App.tsx
+
+## Integración de Motores de IA (Completada)
+
+- [x] Backend: Crear servicio para OpenAI GPT-4
+- [x] Backend: Crear servicio para Google Gemini
+- [x] Backend: Crear servicio para Ollama local (placeholder)
+- [x] Backend: Crear endpoint `/api/generate` que soporte múltiples motores
+- [x] Frontend: Crear componente selector de motor de IA
+- [x] Frontend: Crear página de configuración de APIs
+- [x] Frontend: Integrar llamadas a endpoint de generación
+- [x] Frontend: Manejar estados de carga y errores
+- [ ] Documentación: Actualizar guía con instrucciones de configuración
+- [ ] Testing: Probar con cada motor (Ollama, OpenAI, Gemini)
+- [x] Checkpoint: Guardar versión con integración completa

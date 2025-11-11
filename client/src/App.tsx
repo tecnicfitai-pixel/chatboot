@@ -9,8 +9,10 @@ import Requirements from "./pages/Requirements";
 import Architecture from "./pages/Architecture";
 import Implementation from "./pages/Implementation";
 import FAQ from "./pages/FAQ";
+import CodeGenerator from "./pages/CodeGenerator";
 
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
@@ -18,6 +20,7 @@ function Router() {
       <Route path="/arquitectura" component={Architecture} />
       <Route path="/implementacion" component={Implementation} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/generador" component={CodeGenerator} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

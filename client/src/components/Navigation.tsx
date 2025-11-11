@@ -27,6 +27,9 @@ export default function Navigation() {
           <Link href="/faq">
             <Button variant="ghost" className="text-sm">FAQ</Button>
           </Link>
+          <Link href="/generador">
+            <Button className="text-sm bg-blue-600 hover:bg-blue-700">Generador</Button>
+          </Link>
         </div>
 
         <div className="md:hidden">
